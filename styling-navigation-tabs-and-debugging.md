@@ -1,7 +1,10 @@
 <br><br>
 ## 🏁 Summary
 <br><br>
-In order to do **current page styling**, I used the **ternary operator** to conditionally apply CSS classes. The ternary operator in PHP has the following syntax:
+![CleanShot 2024-04-27 at 01 14 23](https://github.com/mehrankhanweb/php-journey/assets/159005277/d9f8564c-b57b-4299-bc2e-15fb8a39a487)
+<br><br>
+
+In order to do **current page styling** dynamically instead of hardcoding, I used the **ternary operator** to conditionally apply CSS classes. The ternary operator in PHP has the following syntax:
 <br><br>
 
 ```php
