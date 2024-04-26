@@ -1,5 +1,5 @@
 
-# **Summary**
+# 🏁 **Summary**
 **Folder Structure:**<br><br> Created directories for controllers, views, and views/partials using the following command:<br><br>
 `mkdir controllers views views/partials` <br><br>
 **File Creation:**<br><br> Generated multiple PHP files in the newly created directories with these commands:<br><br>
@@ -15,10 +15,10 @@
 `cat controllers/index.php | tee controllers/{about,contact,notes}.php > /dev/null`<br><br>
 
 **Superglobal Understanding:** Learned about `$_SERVER`, particularly what `$_SERVER['REQUEST_URI']` returns, and used `**parse_url**` to extract the **path**. Refactored the router to use an associative array and applied `**array_key_exists**` to validate routes.<br><br>
-## Reflection<br>
+## 🏳 Reflection<br>
 **Error Handling:**<br> <br>Managed errors and created a 404 response when a route doesn't exist. Built an abort() function to handle HTTP response codes.<br><br>
 **Learning Points:**<br> Realized the importance of a clean structure and refactoring to maintain flexibility and avoid errors.<br><br>
-## Code Snippets
+## 🚩 Code Snippets
 
 **Routing Refactoring and Error Handling** <br><br>
 - Conditional Statements for Routing<br><br>
@@ -73,7 +73,7 @@ function routeToController($uri, $routes) {
     }
 }
 ```
-## Next Steps
+## 💎 Next Steps
 <br>**Dynamic Navigation:**<br><br> Plan to make the navigation bar dynamic, highlighting the current active tab based on the URL. At the moment It only shows "Home" tab active.
 <br>**Further Refactoring:**<br><br> Continue improving the codebase, focusing on maintainability and reducing redundancy.
 <br>**Additional Features:**<br><br> Implement additional functionality as you progress through the tutorial, applying best practices and clean coding techniques.
