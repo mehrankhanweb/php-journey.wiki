@@ -55,7 +55,17 @@ function dd($value) {
     die();
 }
 ```
+<br><br>
+- How to use `variable` in `partials` directory files which has reusable HTML components. First we defined `heading` variable in `controller` file which every controller file has unique value and then I used in `header.php` like below.
 
+```php
+<header class="bg-white shadow">
+    <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+      <h1 class="text-3xl font-bold tracking-tight text-gray-900"><?php $heading ?></h1>
+    </div>
+  </header>
+```
+<br><br>
 
 ## 🔷 Next Steps
 In my upcoming work, I plan to focus on integrating MySQL with PHP using PDO. My objectives are:<br><br>
