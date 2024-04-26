@@ -16,8 +16,10 @@ In order to do **current page styling** dynamically instead of hardcoding, I use
 <a href="/" class="<?= $_SERVER['REQUEST_URI'] === "/" ? "bg-gray-900 text-white " : "text-gray-300 hover:bg-gray-700 hover:text-white " ?> rounded-md px-3 py-2 text-sm font-medium">Home</a>
 ```
 <br><br>
-- I encountered an issue with classes not being applied correctly due to **improper spacing** between class names after PHP code execution. <br><br>
-- By inspecting the elements using browser developer tools, I identified the problem and corrected it.<br><br>
+
+- **Added dynamic banner text** <br><br> 
+![CleanShot 2024-04-27 at 03 31 10](https://github.com/mehrankhanweb/php-journey/assets/159005277/47b39e8f-5411-4d39-aedc-0bfe55793042)
+
 
 - I also refactored code to eliminate duplication. Here's an example of how I used a function to avoid repetitive checks:
 
@@ -35,6 +37,7 @@ function urlIs($uri) {
 ## 🟪 Reflection
 
 One of the common issues when dynamically assigning classes in PHP is forgetting to add proper spacing between classes. This can lead to unexpected styling behavior. <br><br>
+By inspecting the elements using browser developer tools, I identified the problem and corrected it.<br><br>
 By refactoring the code and creating a dedicated function for URL checks, I was able to streamline the logic and improve maintainability.<br><br>
 
 Additionally, proper order of **require** statements in PHP is crucial. The correct order ensures that all necessary functions and configurations are loaded before they are used. In my example, requiring functions.php before router.php resolved the problem.<br><br>
