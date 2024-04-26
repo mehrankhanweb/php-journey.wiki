@@ -3,6 +3,8 @@
 **Folder Structure:**<br><br> Created directories for controllers, views, and views/partials using the following command:<br><br>
 `mkdir controllers views views/partials` <br><br>
 **File Creation:**<br><br> Generated multiple PHP files in the newly created directories with these commands:<br><br>
+![CleanShot 2024-04-27 at 02 35 53](https://github.com/mehrankhanweb/php-journey/assets/159005277/46d4cb8c-3697-4c1f-826f-62ad73331836)
+<br><br>
 `touch controllers/{index,contact,about,notes,note}.php` <br><br>
 `touch views/{index,contact,about,notes,note}.view.php` <br><br>
 `touch views/partials/{head,nav,footer,heading}.php` <br><br>
