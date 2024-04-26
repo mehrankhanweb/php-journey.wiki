@@ -8,7 +8,7 @@
 `touch controllers/{index,contact,about,notes,note}.php` <br><br>
 `touch views/{index,contact,about,notes,note}.view.php` <br><br>
 `touch views/partials/{head,nav,footer,heading}.php` <br><br>
-**Tailwind UI:**<br><br> Used HTML boilerplate and organized it into folders to maintain a clean structure.<br><br>
+**Tailwind UI:**<br><br> Used HTML boilerplate and organized it into folders to maintain a clean structure. This helps maintain a clean structure by breaking down the UI into smaller, reusable pieces.<br><br>
 **MVC Architecture:**<br><br> Implemented the MVC pattern with **controllers** handling PHP logic, **views** containing display templates, and **partials** storing _reusable_ html components.<br><br>
 **Code Reuse:**<br><br> To keep the code DRY, used the following commands to copy reusable content from index to other relevant files:<br>
 `cat views/index.view.php | tee views/{about,contact,notes}.view.php > /dev/null`<br><br>
