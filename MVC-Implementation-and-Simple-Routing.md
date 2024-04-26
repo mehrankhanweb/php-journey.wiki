@@ -72,6 +72,6 @@ function routeToController($uri, $routes) {
 }
 ```
 ## Next Steps
-<br>**Dynamic Navigation:**<br><br> Plan to make the navigation bar dynamic, highlighting the current active tab based on the URL.
+<br>**Dynamic Navigation:**<br><br> Plan to make the navigation bar dynamic, highlighting the current active tab based on the URL. At the moment It only shows "Home" tab active.
 <br>**Further Refactoring:**<br><br> Continue improving the codebase, focusing on maintainability and reducing redundancy.
 <br>**Additional Features:**<br><br> Implement additional functionality as you progress through the tutorial, applying best practices and clean coding techniques.
