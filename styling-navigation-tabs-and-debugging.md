@@ -1,0 +1,66 @@
+<br><br>
+## 🏁 Summary
+<br><br>
+In order to do **current page styling**, I used the **ternary operator** to conditionally apply CSS classes. The ternary operator in PHP has the following syntax:
+<br><br>
+
+```php
+(Condition) ? (Statement1) : (Statement2);
+```
+<br>
+
+```php
+<a href="/" class="<?= $_SERVER['REQUEST_URI'] === "/" ? "bg-gray-900 text-white " : "text-gray-300 hover:bg-gray-700 hover:text-white " ?> rounded-md px-3 py-2 text-sm font-medium">Home</a>
+```
+<br><br>
+- I encountered an issue with classes not being applied correctly due to **improper spacing** between class names after PHP code execution. <br><br>
+- By inspecting the elements using browser developer tools, I identified the problem and corrected it.<br><br>
+
+- I also refactored code to eliminate duplication. Here's an example of how I used a function to avoid repetitive checks:
+
+```php
+function urlIs($uri) {
+    return $_SERVER['REQUEST_URI'] === $uri;
+}
+```
+<br><br>
+```php
+<a href="/" class="<?= urlIs("/") ? "bg-gray-900 text-white " : "text-gray-300 hover:bg-gray-700 hover:text-white " ?> rounded-md px-3 py-2 text-sm font-medium">Home</a>
+```
+<br><br>
+
+## 🟪 Reflection
+
+One of the common issues when dynamically assigning classes in PHP is forgetting to add proper spacing between classes. This can lead to unexpected styling behavior. <br><br>
+By refactoring the code and creating a dedicated function for URL checks, I was able to streamline the logic and improve maintainability.<br><br>
+
+Additionally, proper order of **require** statements in PHP is crucial. The correct order ensures that all necessary functions and configurations are loaded before they are used. In my example, requiring functions.php before router.php resolved the problem.<br><br>
+
+ ## 🟩 Code Snippets
+
+Here are some code snippets from my recent work:<br><br>
+
+
+- Creating a **Debugging** Function
+  <br><br>
+
+```php
+function dd($value) {
+    echo "<pre>";
+    var_dump($value);
+    echo "</pre>";
+    die();
+}
+```
+
+
+## 🔷 Next Steps
+In my upcoming work, I plan to focus on integrating MySQL with PHP using PDO. My objectives are:<br><br>
+
+- Create a MySQL database to store application data.
+Implement a PHP class that handles database connections and operations using PDO.
+Establish best practices for database interactions to ensure security and efficiency.<br><br>
+These steps will pave the way for further development, allowing me to manage database operations in a structured manner.<br><br>
+
+> [!IMPORTANT]
+> `$_SERVER['REQUEST_URI']` `var_dump()`
