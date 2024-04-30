@@ -70,6 +70,7 @@ if ($note['user_id'] != 1) {
 ```
 <br>
 <br>
+
 ![CleanShot 2024-04-30 at 23 43 25](https://github.com/mehrankhanweb/php-journey/assets/159005277/05f68524-3943-422a-87d6-6ab773a90a1d)
 
 ## Finalizing the Implementation:
