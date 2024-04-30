@@ -42,6 +42,38 @@ public function fetchOrFail() {
 ```
 **Custom Error Handling:**<br><br> The fetchOrFail method enhances the error handling mechanism by integrating custom responses directly within the data retrieval process. This method ensures that if no data is fetched, the application will automatically handle the error by invoking a predefined abort function.<br><br>
 
+## Understanding the Separation of query and fetch Methods in the Database Class
+In the architecture of the Database class, it's crucial to understand the distinct roles of the **query** and **fetch** methods. This separation ensures that each method handles a specific part of database interaction, which not only simplifies the implementation but also enhances code maintainability and readability. <br><br>
+
+## The query Method
+The query method is responsible for preparing and executing a SQL statement. This involves taking a SQL query and parameters, preparing the SQL statement to safeguard against SQL injection, and executing the statement with the **provided parameters**.<br><br>
+
+```php
+public function query($query, $params=[]) {
+    $this->statement = $this->connection->prepare($query);
+    $this->statement->execute($params);
+    return $this;
+}
+```
+**Key Points:**<br><br>
+
+**Preparation:**<br><br> The SQL statement is prepared from the query string, which helps in preventing SQL injection attacks.
+Execution: The method executes the SQL statement with bound parameters, ensuring that values are appropriately handled for the database operation.<br><br>
+**Return Value:**<br><br> Returns the instance of the Database class to allow for method chaining.<br><br>
+**The fetch Method**<br><br>
+After a query has been executed, the fetch method is used to retrieve the results from the database. This method **does not need** the SQL query or parameters because it operates on the result set already prepared and stored in the $statement property.<br><br>
+
+```php
+public function fetch() {
+    return $this->statement->fetch();
+}
+```
+<br><br>**Key Points:**<br><br>
+
+Simplicity: <br><br>fetch operates on the already executed statement, which means it only needs to handle the retrieval of data.
+No Parameters Required: Since the SQL statement has already been executed, fetch does not require the query or parameters again. Its sole focus is on fetching the next row or set of rows from the result set.<br><br>
+## Warning: Do Not Add Query Parameters to fetch
+**Important:** <br><br>It is crucial not to add $query and $params parameters to the fetch method. This method should only retrieve results from an already executed statement and is not designed to handle query preparation or execution.<br><br> Adding such parameters could lead to confusion and errors in implementation, such as attempting to re-execute or improperly execute queries.<br><br>
 ## New Utility Functions
 **Utility Functions:** <br><br>This term is often used to describe functions that provide generalized services and are not necessarily tied to a specific object or class in the system. They often perform utility tasks that are broadly applicable across different parts of an application.
 <br><br>
