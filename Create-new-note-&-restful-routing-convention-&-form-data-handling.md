@@ -141,12 +141,16 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
 ```
 <br>
 Now we know when visiting page, It is a `get` request. How Can we inspect that?
-Think about that ? What happens when we visit a page? a relevant controller is called and it means we can dd at the start of controller to check if it is get request. 
+Think about that ? <br><br>
+**What happens when we visit a page?**
+<br><br>a relevant **controller** is called and it means we can dd at the start of controller to check if it is get request. 
 
 ```php
 // note-create.php
-dd($_SERVER);
+dd($_SERVER['REQUEST_METHOD']);
 ```
+<br>
+output will be `GET`
 
 ### Conclusion
 Through this exercise, we've learned how to handle forms in a web application securely and effectively, using proper HTTP methods and following RESTful principles for route naming. This knowledge not only aids in building functional features but also ensures that the application adheres to best practices for web development.
