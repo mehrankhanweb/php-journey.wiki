@@ -6,7 +6,6 @@ I created a button for **new note**, It will guide users to a dedicated page via
 When user submits data, the text is persisted in a database. I learnt about RESTful conventions, emphasizing the clear organization by extracting route definitions into a separate file. <br><br>
 I explored crucial form handling techniques, including the importance of the name, method, and action attributes in form tags, and detailed how to effectively retrieve and process form data upon submission. The distinctions between GET and POST requests were clarified, highlighting when and why each method should be used.
 
-<br><br>
 ## Routing Conventions
 I Explored RESTful routing principles and will be implementing these conventions by organising files later, I've structured URLs to map cleanly to controller files, ensuring each action (like creating a new note) is predictable and logically placed.<br><br>
 
@@ -34,9 +33,8 @@ would show me the note with the id of **1**. `notes/4` would show note with an i
 <br><br>
 And Finally we have `/notes/create` which ofcourse would display a form to **create a note**.
 
-<br><br>
 ## Updated Routing:
-<br><br>
+
 
 ```php
 // routes.php
@@ -46,7 +44,7 @@ return [
 ```
 ## Extracting routes in its own file `routes.php`
 We extracted the routing logic into its own file to simplify the main router file (`router.php`), improving maintainability.<br><br>
-<br><br>
+
 ## router.php Snippet:
 
 ```php
@@ -80,7 +78,7 @@ Code Example:
 When a form is set to submit data using method="post", upon submission, the browser sends an HTTP POST request to the server. This POST request contains the form data within the body, hidden from the URL.
 In your PHP script, you can verify if the incoming request is a POST request by checking $_SERVER['REQUEST_METHOD'].<br><br>
 **Code Snippet:**<br><br>
-<br><br>
+
 
 ```php
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -101,7 +99,7 @@ Here’s a basic HTML form example:<br><br>
     <button type="submit">Submit</button>
 </form>
 ```
-<br><br>In the example above, when the user fills out the form and hits the `submit` button, the data is sent to **submit.php via POST**.
+<br>In the example above, when the user fills out the form and hits the `submit` button, the data is sent to **submit.php via POST**.
 
 ## Accessing Data in PHP
 On the server-side, in submit.php, you can access the submitted username like this:
@@ -113,8 +111,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     echo "Hello, " . htmlspecialchars($username);
 }
 ```
-
-<br><br>
 ### Example:
 
 ```php
@@ -122,7 +118,25 @@ $message = $_POST['message'];
 ```
 ## Form Action Attribute
 The action attribute of a form determines where the form **data is sent**. Omitting it sends the data to the **same URL**, simplifying the routing but requiring careful handling to distinguish between different types of requests.
-<br><br>
+<br>
+
+## Understanding Form Submission vs. Page Refresh on note-create.view.php
+
+On the note-create.view.php page, there is a form designed for users to enter and `submit` note text. The form's behavior and how the server handles requests depend on whether the form is being submitted or the page is being refreshed or accessed directly.<br><br>
+When a user fills out the form and submits it, the browser sends a **POST** request to the server. This occurs because the form’s `method` attribute is set to post.
+
+When you navigate directly to note-create.view.php—either by entering the **URL** in the address bar or clicking a link, the browser also issues a **GET** request.
+
+## How Can I Inspect?
+
+```php
+// note-create.php
+// at this stage, we know we are responding to
+// the submission of form
+if($_SERVER['REQUEST_METHOD']==='POST'){
+    dd('you submitted the form');
+}
+```
 
 ### Conclusion
 Through this exercise, we've learned how to handle forms in a web application securely and effectively, using proper HTTP methods and following RESTful principles for route naming. This knowledge not only aids in building functional features but also ensures that the application adheres to best practices for web development.
