@@ -127,7 +127,9 @@ When a user fills out the form and submits it, the browser sends a **POST** requ
 
 When you navigate directly to note-create.view.php—either by entering the **URL** in the address bar or clicking a link, the browser also issues a **GET** request.
 
-## How Can I Inspect?
+## Using dd($_SERVER) to Inspect HTTP Requests
+When you include dd($_SERVER); at the beginning of your controller file (e.g., note-create.php), it outputs the contents of the $_SERVER array when the page is accessed. <br><br>This array includes a wealth of information such as headers, paths, script locations, and importantly, the **REQUEST_METHOD**.
+
 
 ```php
 // note-create.php
@@ -136,6 +138,14 @@ When you navigate directly to note-create.view.php—either by entering the **UR
 if($_SERVER['REQUEST_METHOD']==='POST'){
     dd('you submitted the form');
 }
+```
+<br>
+Now we know when visiting page, It is a `get` request. How Can we inspect that?
+Think about that ? What happens when we visit a page? a relevant controller is called and it means we can dd at the start of controller to check if it is get request. 
+
+```php
+// note-create.php
+dd($_SERVER);
 ```
 
 ### Conclusion
