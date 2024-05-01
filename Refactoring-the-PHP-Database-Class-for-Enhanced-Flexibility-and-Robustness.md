@@ -1,7 +1,35 @@
 <br><br><br><br>
-# Refactoring Database Interaction and Authorization Handling
-## Overview 
-This document outlines a refactor of the PHP Database class to enhance the flexibility and readability of database interactions, particularly focusing on fetching data and handling authorization in a web application context. <br><br>This refactor introduces custom methods that encapsulate common functionalities like error handling and user authorization checks.
+
+# Planning Code Cleanup in note.php with Proposed fetchOrAbort() Method
+## Current Code Challenges
+The existing code in note.php involves manual checks to handle cases where no database records are found:
+
+```php
+$currentUserId = 1;
+
+$note = $db->query("select * from notes where id=:id", ['id' => $_GET['id']])->fetch();
+
+if (!$note) {
+    abort(Response::NOT_FOUND);
+}
+```
+This approach is repetitive and clutters the business logic with error handling, which could be streamlined. <br><br>
+## Conceptualizing fetchOrAbort()
+`fetchOrAbort()`, would encapsulate **both** fetching the data and handling the absence of data elegantly:<br><br>
+## Limitations with PDO
+However, implementing this functionality directly within the PHP standard library is not feasible as we don't control the internal implementation of the PDO class. PHP's PDO only provides basic methods such as fetch(), without built-in support for conditional aborting based on the fetch results.<br><br>
+## Potential Custom Implementation
+To overcome this limitation, a custom method can be added to our Database class that mimics this behavior:<br><br>
+
+```php
+public function fetchOrAbort() {
+    $result = $this->statement->fetch();
+    if (!$result) {
+        abort(Response::NOT_FOUND);  // Custom error handling function
+    }
+    return $result;
+}
+```
 
 ## Implementation Details of Refactoring the Database Class
 ### Overview
@@ -10,6 +38,18 @@ The refactoring of the Database class was aimed at improving its architecture by
 ## Introduction of Public $statement Property
 The `$statement` property was introduced as a `public` property to hold the **PDOStatement object**.<br><br> This change was crucial for allowing more flexible interaction with the database through the Database class.<br><br>
 
+```php
+
+class Database {
+public $connection;
+public $statement;
+
+public function query($query, $params=[]){
+
+return $this;
+
+}
+```
 ## Why Make $statement Public?
 **Direct Access:** <br><br>By making `$statement public`, other parts of the application can directly manipulate the PDOStatement. This allows for advanced database operations that are not encapsulated by the Database class methods.<br><br>
 **Flexibility and Extensibility:** <br><br>Public access to $statement enables the class to extend its functionality without modifying its internal structure. Users of the class can implement custom fetch strategies, set fetch modes, or even perform more complex PDO operations directly.<br><br>
