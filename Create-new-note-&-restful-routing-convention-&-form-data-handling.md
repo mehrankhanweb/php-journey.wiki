@@ -139,10 +139,12 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
     dd('you submitted the form');
 }
 ```
-<br>
-Now we know when visiting page, It is a `get` request. How Can we inspect that?
+
+- Now we know when visiting page, It is a `get` request. How Can we inspect that?
 Think about that ? <br><br>
+
 **What happens when we visit a page?**
+
 <br><br>a relevant **controller** is called and it means we can dd at the start of controller to check if it is get request. 
 
 ```php
@@ -150,6 +152,7 @@ Think about that ? <br><br>
 dd($_SERVER['REQUEST_METHOD']);
 ```
 <br>
+
 output will be `GET`
 
 ### Conclusion
