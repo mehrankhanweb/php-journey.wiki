@@ -10,7 +10,7 @@ I explored crucial form handling techniques, including the importance of the nam
 ## Routing Conventions
 I Explored RESTful routing principles and will be implementing these conventions by organising files later, I've structured URLs to map cleanly to controller files, ensuring each action (like creating a new note) is predictable and logically placed.<br><br>
 
-Notice these three routes here<br><br>
+### Notice these three routes here and notice naming convention
 
 ```php
 '/notes'=>'controllers/notes.php',
