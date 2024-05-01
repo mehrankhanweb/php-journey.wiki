@@ -41,6 +41,7 @@ The `$statement` property was introduced as a `public` property to hold the **PD
 ```php
 
 class Database {
+
 public $connection;
 public $statement;
 
