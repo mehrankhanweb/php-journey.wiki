@@ -101,6 +101,58 @@ public function query($query, $params=[]) {
 **Preparation:**<br><br> The SQL statement is prepared from the query string, which helps in preventing SQL injection attacks.
 Execution: The method executes the SQL statement with bound parameters, ensuring that values are appropriately handled for the database operation.<br><br>
 **Return Value:**<br><br> Returns the instance of the Database class to allow for method chaining.<br><br>
+
+## Returning `$this` from methods within a class (Method Chaining)
+
+When a method in a PHP class returns $this, it is returning the current instance of the class itself. This allows for subsequent method calls on the same instance, which is a key concept in creating a fluent interface, commonly used in method chaining.<br><br>
+
+**How It Works**<br><br>
+When $this is returned from a method:<br><br>
+
+The Object Instance: <br><br>The instance of the object (i.e., the object itself) is returned. This object carries all the properties and methods that have been defined in the class, maintaining its current state.<br><br>
+State Preservation:<br><br> Any changes made to the object's properties within the method (from which $this is returned) are preserved. <br><br>This means that the object retains the state altered by the method.
+### Example and Explanation
+
+Consider a class designed to manipulate a value:
+
+```php
+class ValueManipulator {
+    private $value;
+
+    public function __construct($initialValue) {
+        $this->value = $initialValue;
+    }
+
+    public function add($number) {
+        $this->value += $number;
+        return $this;  // Return the current instance with updated state
+    }
+
+    public function subtract($number) {
+        $this->value -= $number;
+        return $this;  // Return the current instance with updated state
+    }
+
+    public function getResult() {
+        return $this->value;
+    }
+}
+
+$manipulator = new ValueManipulator(10);
+$result = $manipulator->add(5)->subtract(3)->getResult();
+echo $result; // Outputs: 12
+```
+
+Here's what happens in this example:
+
+**Instance Creation:** <br><br> An instance of ValueManipulator is created with an initial value of 10.<br><br>
+Method Chaining with **$this**:
+The add(5) method is called first. <br><br>It adds 5 to the initial value, updating $this->value to 15. <br><br>The method then returns $this, which is the same instance of ValueManipulator with the updated value.<br><br>
+Immediately after, subtract(3) is called on the returned instance (still holding the value 15). <br><br>It subtracts 3, updating $this->value to 12, and returns $this again.<br><br>
+Finally, getResult() is called on the last returned instance, which simply returns the current value, 12.<br><br>
+**Final Output:** <br><br>The operations have sequentially updated the instance's state, and the final state is output as 12.
+
+
 **The fetch Method**<br><br>
 After a query has been executed, the fetch method is used to retrieve the results from the database. This method **does not need** the SQL query or parameters because it operates on the result set already prepared and stored in the $statement property.<br><br>
 
