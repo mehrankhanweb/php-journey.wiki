@@ -158,3 +158,5 @@ output will be `GET`
 ### Conclusion
 Through this exercise, we've learned how to handle forms in a web application securely and effectively, using proper HTTP methods and following RESTful principles for route naming. This knowledge not only aids in building functional features but also ensures that the application adheres to best practices for web development.
 
+## Next Steps
+**[Continue to Next Topic: Preventing-XSS-and-SQL-Injection](https://github.com/mehrankhanweb/php-journey/wiki/Preventing-XSS-and-SQL-Injection-(Data-Validation))**
