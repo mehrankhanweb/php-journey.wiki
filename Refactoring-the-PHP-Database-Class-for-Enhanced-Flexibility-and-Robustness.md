@@ -307,4 +307,5 @@ public function fetchOrFail() {
 authorize($user->isActive, Response::UNAUTHORIZED);  // Example of using a different status code
 ```
 
-
+## Next Steps
+**[Create new note & naming convention & form data handling](https://github.com/mehrankhanweb/php-journey/wiki/Create-new-note-&-restful-routing-convention-&-form-data-handling)**
