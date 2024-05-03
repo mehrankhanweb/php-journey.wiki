@@ -63,7 +63,9 @@ foreach ($notes as $note) {
 ## Data Validation
 ### Objective: Validate user input to prevent 
 
-> empty submissions and 
+> empty submissions
+
+&
 
 > limit input size.
 
@@ -85,6 +87,16 @@ if (empty($errors)) {
         'user_id' => 1
     ]);
 }
+```
+## Providing feedback to the user (Validation Message)
+
+- Next Issue is we are not providing feedback to the user so user has no clue what the problem is..
+
+```php
+// note-create.view.php underneath textarea
+<?php if(isset($errors['body'])): ?>
+  <p class="text-red-500 text-xs mt-2"><?= $errors['body'] ?></p>
+  <?php endif; ?>
 ```
 
 ## Retaining User Input
