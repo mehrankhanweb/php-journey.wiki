@@ -121,5 +121,5 @@ if (empty($errors)) {
 This document outlined how to handle forms securely in PHP, interact with a database using prepared statements, validate user input, and ensure the safe rendering of user-generated content. These practices are critical for building secure and user-friendly web applications.
 <br><br>
 ## Next Steps
-**[Continue to Next Topic: Advanced PHP Security](Advanced-PHP-Security)**
+**[Continue to Next Topic: Validator class](https://github.com/mehrankhanweb/php-journey/wiki/Validator-Class)**
 
